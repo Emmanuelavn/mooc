@@ -17,8 +17,16 @@ import { useKeyboardShortcuts } from '@/hooks/use-keyboard-shortcuts'
 import { GraduationCap, Settings, Star } from 'lucide-react'
 import { PLATFORM } from '@/lib/config'
 import ThemeToggle from '@/components/ThemeToggle'
+import { MOOC_BEGEAF } from '@/lib/seeds/moocBegeaf'
+import { MOOC_DPO } from '@/lib/seeds/moocDpo'
+import { encodeFormation } from '@/lib/lzstring'
 
-export default function PlayerApp() {
+const SEEDS: Record<string, typeof MOOC_BEGEAF> = {
+  begeaf: MOOC_BEGEAF,
+  dpo: MOOC_DPO,
+}
+
+export default function PlayerApp({ seed }: { seed?: string }) {
   const { screen, payload, cur, score, maxScore, launchFormation, goTo, showEnd } = usePlayerStore()
   const [dir, setDir] = useState(1)
   const [prevCur, setPrevCur] = useState(cur)
@@ -34,9 +42,15 @@ export default function PlayerApp() {
   useEffect(() => { if (payload) tracker.updateSlide(cur) }, [cur, payload])
   useEffect(() => { if (payload) tracker.updateScore(score) }, [score, payload])
   useEffect(() => {
+    if (seed && SEEDS[seed]) {
+      const s = SEEDS[seed]
+      const payload = { formation: { id: s.id, titre: s.titre, sousTitre: s.sousTitre, guide: s.guide, badges: s.badges, couleur: s.couleur, seuil: s.seuil }, slides: s.slides }
+      launchFormation(payload, encodeFormation(payload))
+      return
+    }
     try { const hash = window.location.hash; if (hash && hash.length > 1) { const data = decodeFormation(hash.slice(1)); if (data) { history.replaceState(null, '', window.location.pathname); launchFormation(data, hash.slice(1)); return } } } catch {}
     try { const preview = getPreview(); if (preview) { const data = decodeFormation(preview); if (data) { launchFormation(data, preview); return } } } catch {}
-  }, [launchFormation])
+  }, [seed, launchFormation])
 
   if (screen === 'entry') return <EntryScreen />
   if (screen === 'resume') return <ResumeScreen />

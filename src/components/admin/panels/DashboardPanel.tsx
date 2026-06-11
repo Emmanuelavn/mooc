@@ -30,7 +30,9 @@ export default function DashboardPanel() {
 
   function launchFormation(f: Formation) {
     const code = encodeFormation({ formation: { id: f.id, titre: f.titre, sousTitre: f.sousTitre, guide: f.guide, badges: f.badges, couleur: f.couleur, seuil: f.seuil }, slides: f.slides })
-    setPreview(code); window.open('/learn', '_blank')
+    setPreview(code)
+    const url = f.id === MOOC_BEGEAF.id ? '/cadre' : f.id === MOOC_DPO.id ? '/dpo' : '/learn'
+    window.open(url, '_blank')
   }
   function handleLaunchBegeaf() {
     const existing = formations.find(f => f.id === MOOC_BEGEAF.id)
