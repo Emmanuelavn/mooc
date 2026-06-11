@@ -1,0 +1,22 @@
+## Error Type
+Runtime Error
+
+## Error Message
+Only two keyframes currently supported with spring and inertia animations. Trying to animate 1,1.3,1. For more information and steps for solving, visit https://motion.dev/troubleshooting/spring-two-frames
+
+
+    at invariant (file://B:/Données Benito/image/codenumlab/app/.next/dev/static/chunks/node_modules_0mk3gaj._.js:4115:19)
+    at JSAnimation.initAnimation (file://B:/Données Benito/image/codenumlab/app/.next/dev/static/chunks/node_modules_motion-dom_dist_es_0oitghd._.js:5636:186)
+    at new JSAnimation (file://B:/Données Benito/image/codenumlab/app/.next/dev/static/chunks/node_modules_motion-dom_dist_es_0oitghd._.js:5625:14)
+    at AsyncMotionValueAnimation.onKeyframesResolved (file://B:/Données Benito/image/codenumlab/app/.next/dev/static/chunks/node_modules_motion-dom_dist_es_0oitghd._.js:6325:25)
+    at DOMKeyframesResolver.onComplete (file://B:/Données Benito/image/codenumlab/app/.next/dev/static/chunks/node_modules_motion-dom_dist_es_0oitghd._.js:6267:116)
+    at DOMKeyframesResolver.complete (file://B:/Données Benito/image/codenumlab/app/.next/dev/static/chunks/node_modules_motion-dom_dist_es_0oitghd._.js:1433:14)
+    at <unknown> (file://B:/Données Benito/image/codenumlab/app/.next/dev/static/chunks/node_modules_motion-dom_dist_es_0oitghd._.js:1351:44)
+    at Set.forEach (<anonymous>:null:null)
+    at measureAllKeyframes (file://B:/Données Benito/image/codenumlab/app/.next/dev/static/chunks/node_modules_motion-dom_dist_es_0oitghd._.js:1351:15)
+    at triggerCallback (file://B:/Données Benito/image/codenumlab/app/.next/dev/static/chunks/node_modules_motion-dom_dist_es_0oitghd._.js:1137:9)
+    at Set.forEach (<anonymous>:null:null)
+    at Object.process (file://B:/Données Benito/image/codenumlab/app/.next/dev/static/chunks/node_modules_motion-dom_dist_es_0oitghd._.js:1173:23)
+    at processBatch (file://B:/Données Benito/image/codenumlab/app/.next/dev/static/chunks/node_modules_motion-dom_dist_es_0oitghd._.js:1234:26)
+
+Next.js version: 16.2.6 (Turbopack)
